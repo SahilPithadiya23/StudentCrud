@@ -1,0 +1,72 @@
+
+<hibernate-configuration> 
+
+<session-factory> 
+
+ 
+
+<!-- ── Database Connection Settings ───────────────────────────── --> 
+
+<property name="hibernate.connection.driver_class"> 
+
+        com.mysql.cj.jdbc.Driver 
+
+</property> 
+
+<property name="hibernate.connection.url"> 
+
+        jdbc:mysql://localhost:3306/YOUR_DATABASE?useSSL=false&amp;serverTimezone=UTC 
+
+</property> 
+
+<property name="hibernate.connection.username">USER_NAME</property> 
+
+<property name="hibernate.connection.password">PASSWORD</property> 
+
+ 
+
+<!-- ── Dialect: tells Hibernate which SQL flavour to generate ─── --> 
+
+<property name="hibernate.dialect"> 
+
+        org.hibernate.dialect.MySQL8Dialect 
+
+</property> 
+
+ 
+
+<!-- ── Logging: show generated SQL in console ────────────────── --> 
+
+<property name="hibernate.show_sql">true</property> 
+
+<property name="hibernate.format_sql">true</property> 
+
+ 
+
+<!-- ── Schema auto management ────────────────────────────────── 
+
+         create       = Drop and recreate tables on every start (TESTING only) 
+
+         update       = Create tables if not exist, update if changed (DEVELOPMENT) 
+
+         validate     = Only check schema matches — do NOT change it (PRODUCTION) 
+
+         create-drop  = Create on start, drop on shutdown (UNIT TESTING) 
+
+         none         = Do nothing (PRODUCTION safe)                          --> 
+
+<property name="hibernate.hbm2ddl.auto">update</property> 
+
+ 
+
+<!-- ── Map Entity Classes ─────────────────────────────────────── --> 
+
+<mapping class="com.model.Student"/> 
+
+<mapping class="com.model.User"/> 
+
+ 
+
+</session-factory> 
+
+</hibernate-configuration> 
